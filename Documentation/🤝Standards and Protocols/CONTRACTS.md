@@ -56,3 +56,25 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 | Standard | Use here |
 |---|---|
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
+
+## Other contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| status | `Paired` when a target sheet and tag exist, else `Dangling`; derived, not written to IFC | [`js/portalModel.js:84`](../../js/portalModel.js#L84) |
+| IFC flow by direction | Source: source to target; Destination: reversed; Bidirectional: `SOURCEANDSINK` | [`js/portalIfc.js:32`](../../js/portalIfc.js#L32) |
+| property sets | `APK_SheetSeat.Sheet`, `APK_Portal` (Role, Zone, Shape, Direction, Signal), `APK_Terminal.TerminalId` | [`js/portalIfc.js:53`](../../js/portalIfc.js#L53) |
+| IFC writer | `IfcWriter`, `readIfc`; fixed stamp `1970-01-01T00:00:00`; GlobalIds are uuid5 | [`js/ifcSpine.js:80`](../../js/ifcSpine.js#L80) |
+| table | APKTable id `portalbuddy-channels` | [`js/portalApp.js:19`](../../js/portalApp.js#L19) |
+| `vendor-ifc.mjs [--check]` | builds `vendor/apk-contracts/apk-ifc.js`; `--check` exits 1 when stale | [`scripts/vendor-ifc.mjs:47`](../../scripts/vendor-ifc.mjs#L47) |
+| `validate-ifc.py` output | JSON per file: `file, schema, statements, first, pset_problems, connections, ids_failed, ports, oracle`; exit 1 on a problem | [`scripts/validate-ifc.py:61`](../../scripts/validate-ifc.py#L61) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: js/portalModel.js, js/portalHost.js, js/portalIfc.js, js/portalApp.js, js/ifcSpine.js, scripts/validate-ifc.py, scripts/vendor-ifc.mjs, index.html lines 1-66.
+
+Not read: the rest of index.html, display.json, package.json, css/theme.css, tests/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
